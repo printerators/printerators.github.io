@@ -27,6 +27,7 @@
   .card { display:flex; flex-direction:column; background:var(--surface); border:1px solid var(--line); border-radius:16px; overflow:hidden; color:inherit; text-decoration:none; box-shadow:0 1px 2px rgba(70,50,20,.05); transition:transform .15s, box-shadow .15s, border-color .15s; }
   .card:hover, .card:focus-visible { transform:translateY(-3px); box-shadow:0 14px 32px rgba(70,50,20,.14); border-color:var(--line-strong); outline:none; }
   .card .body { display:flex; flex-direction:column; flex:1; padding:22px 22px 20px; }
+  .card .logo { width:36px; height:36px; margin-bottom:12px; }
   .card h2 { font:600 21px/1.2 var(--serif); margin:0 0 6px; }
   .card p { margin:0 0 16px; color:var(--mute); font-size:15px; }
   .card .open { margin-top:auto; font-weight:600; color:var(--accent); font-size:15px; }
@@ -57,23 +58,26 @@
     <div class="grid">
       <a class="card" href="https://printerators.github.io/drawer-organizer/">
         <div class="body">
-          <h2>Printable Drawer Organizer</h2>
-          <p>Plan dividers for any drawer. You cut the wooden planks; the printer makes the connectors that join them. You get a cut list and the STL files.</p>
+          <svg class="logo" viewBox="0 0 30 30" aria-hidden="true"><rect x="1.5" y="4" width="27" height="22" rx="5" fill="#c9965b"/><rect x="4" y="6.5" width="22" height="17" rx="2.5" fill="#efe5d2"/><path d="M12.5 6.5v17M12.5 15h13.5" stroke="#b98242" stroke-width="2.4"/></svg>
+          <h2>Drawer Organizer</h2>
+          <p>Plan dividers for any drawer. You cut the wooden planks and print the connectors that join them. You get a cut list and the STL files.</p>
           <span class="open">Open the generator →</span>
         </div>
       </a>
 
       <a class="card" href="https://printerators.github.io/desk-hooks/">
         <div class="body">
-          <h2>Backpack Hook Generator</h2>
-          <p>A hook that clamps over the edge of your desk or table, sized to its thickness. No screws or glue needed.</p>
+          <svg class="logo" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="5" width="16" height="4" rx="1.5" fill="#c9965b"/><path d="M18 3.5v19.5a4.5 4.5 0 009 0v-4" fill="none" stroke="#2f6f5e" stroke-width="3" stroke-linecap="round"/><path d="M2 3.5h16M2 10.5h16" stroke="#2f6f5e" stroke-width="3" stroke-linecap="round"/></svg>
+          <h2>Desk Hooks</h2>
+          <p>Hooks that clamp over the edge of your desk or table, for bags and backpacks, sized to its thickness. No screws or glue needed.</p>
           <span class="open">Open the generator →</span>
         </div>
       </a>
 
       <a class="card" href="https://printerators.github.io/pegboard-hooks/">
         <div class="body">
-          <h2>Pegboard Hook Generator</h2>
+          <svg class="logo" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="26" height="26" rx="4" fill="#e3cfa9"/><g fill="#b98242"><circle cx="8" cy="8" r="1.6"/><circle cx="15" cy="8" r="1.6"/><circle cx="22" cy="8" r="1.6"/><circle cx="8" cy="15" r="1.6"/><circle cx="22" cy="15" r="1.6"/><circle cx="8" cy="22" r="1.6"/><circle cx="15" cy="22" r="1.6"/><circle cx="22" cy="22" r="1.6"/></g><path d="M15 13v6a3.5 3.5 0 007 0v-2" fill="none" stroke="#2f6f5e" stroke-width="2.6" stroke-linecap="round"/></svg>
+          <h2>Pegboard Hooks</h2>
           <p>Hooks, tool holders and shelves for IKEA Skådis and standard 1/4" or 1/8" pegboard.</p>
           <span class="open">Open the generator →</span>
         </div>
