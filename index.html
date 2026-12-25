@@ -12,7 +12,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Printerators: generators for 3D-printable parts</title>
 <meta name="description" content="Free generators for 3D-printable parts made to fit: drawer organizers, desk hooks and pegboard holders. Set your sizes in the browser and download the STL.">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
   :root {
     --bg:#f4efe6; --surface:#fffcf7; --line:#e8e0d1; --line-strong:#d8ccb7;
@@ -26,7 +27,7 @@
 
   header { padding:56px 0 36px; }
   header .brand { display:flex; align-items:center; gap:14px; }
-  header img { width:44px; height:44px; }
+  header img { width:96px; height:96px; margin:-8px 0 -8px -8px; }
   h1 { font:600 40px/1.1 var(--serif); letter-spacing:-.015em; margin:0; }
   header p { max-width:640px; margin:18px 0 0; color:var(--mute); font-size:18px; }
 
@@ -48,14 +49,14 @@
   footer a { color:var(--mute); text-underline-offset:3px; text-decoration-color:var(--line-strong); }
   footer a:hover { color:var(--accent); text-decoration-color:var(--accent); }
 
-  @media (max-width:600px) { header { padding:36px 0 24px; } h1 { font-size:32px; } header p { font-size:16px; } }
+  @media (max-width:600px) { header { padding:36px 0 24px; } header img { width:72px; height:72px; } h1 { font-size:32px; } header p { font-size:16px; } }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <div class="brand">
-      <img src="favicon.svg" alt="">
+      <img src="logo.png" alt="Printerators triceratops holding a filament spool" width="512" height="512">
       <h1>Printerators</h1>
     </div>
     <p>Free generators for 3D-printable parts that fit your things. Type in your sizes, check the 3D preview and download the STL for your slicer.</p>
