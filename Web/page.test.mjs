@@ -83,6 +83,8 @@ test('the page, in a simulated browser', { skip: built ? false : 'build the site
     assert.deepEqual(model.parameters.map(q => q.label), [label, 'Hook length', 'Plate length', 'Plate width', 'Plate thickness']);
     assert.equal(d.querySelectorAll('#params input[type=range]').length, 5);
     assert.deepEqual(model.parameters.map(q => q.default), [5, 10, 20, 10, 2], 'the standard hook to start with');
+    const it = model.parameters.findIndex(q => q.label === 'Plate thickness');
+    assert.deepEqual([d.getElementById('p' + it).min, d.getElementById('p' + it).max], ['2', '6'], 'the plate is 2 to 6 mm thick');
     assert.equal(+slider.min, p.minimum); assert.equal(+slider.max, p.maximum);
     assert.equal(+slider.value, 5, 'a 5 mm peg to start with');
     assert.equal(box.value, '5', 'number box');

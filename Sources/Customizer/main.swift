@@ -20,7 +20,7 @@ await Project(options: .format3D(.stl)) {
     @Parameter("Plate width", in: 4...60, step: 1, unit: "mm", description: "At least the peg plus 1 mm each side, so a thicker peg makes it wider")
     var plateWidth = 10.0
 
-    @Parameter("Plate thickness", in: 1...6, step: 0.5, unit: "mm", description: "The flat back that is stuck to the wall")
+    @Parameter("Plate thickness", in: 2...6, step: 0.5, unit: "mm", description: "The flat back that is stuck to the wall")
     var plateThickness = 2.0
 
     await Model("hook") {
