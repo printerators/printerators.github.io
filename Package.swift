@@ -30,6 +30,7 @@ let generators = [
     Generator(id: "desk-hooks", model: "Hook", customizer: "DeskHooks"),
     Generator(id: "pegboard-hooks", model: "Pegboard", customizer: "PegboardHooks"),
     Generator(id: "tiny-hooks", model: "TinyHook", customizer: "TinyHooks"),
+    Generator(id: "egg-holder", model: "EggPlate", customizer: "EggHolder"),
 ]
 
 let package = Package(

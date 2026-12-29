@@ -41,6 +41,14 @@ export const APPS = [
     summary: 'Small hooks to stick on a wall or a cabinet door with tape or glue, for keys, cables and small tools. Set the peg and the plate, and print.',
     logo: '<rect x="3" y="21" width="24" height="5" rx="1.5" fill="#c9965b"/><path d="M19.5 22L16 6.5" fill="none" stroke="#2f6f5e" stroke-width="5" stroke-linecap="round"/>',
   },
+  {
+    id: 'egg-holder',
+    name: 'Egg Holder',
+    description: 'A tray that holds eggs upright, sized to fit',
+    url: 'https://printerators.github.io/egg-holder/',
+    summary: 'A tray that holds eggs upright, for the fridge or the counter. Set its size and it gets as many holes as fit.',
+    logo: '<rect x="2" y="11" width="26" height="5" rx="2" fill="#2f6f5e"/><path d="M5 16v8M25 16v8" stroke="#2f6f5e" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="9.5" cy="9" rx="3.6" ry="4.6" fill="#f3e6cf" stroke="#c9965b" stroke-width="1.2"/><ellipse cx="20.5" cy="9" rx="3.6" ry="4.6" fill="#f3e6cf" stroke="#c9965b" stroke-width="1.2"/>',
+  },
 ];
 
 // Puts the page's title into `root` as a breadcrumb: "Printerators / Current app", where the Printerators logo links

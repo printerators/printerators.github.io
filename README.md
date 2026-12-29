@@ -12,6 +12,7 @@ run in your browser: there is no server, and nothing is uploaded.
 | [Desk Hooks](https://printerators.github.io/desk-hooks/) | Hooks that clamp over a desk edge, for bags and backpacks |
 | [Pegboard Hooks](https://printerators.github.io/pegboard-hooks/) | Hooks, tool holders and shelves for Skådis and pegboard |
 | [Tiny Hooks](https://printerators.github.io/tiny-hooks/) | Small stick-on hooks for keys, cables and tools |
+| [Egg Holder](https://printerators.github.io/egg-holder/) | A tray that holds eggs upright, sized to fit |
 
 ## Working on it
 
