@@ -1,0 +1,9 @@
+.build/
+.swiftpm/
+node_modules/
+# Built by scripts/build.sh
+/_site/
+# Written when a model is run natively, and generate-customizer's default output
+Models/
+/Customizer/
+.DS_Store

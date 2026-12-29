@@ -1,0 +1,12 @@
+{
+  "name": "printerators",
+  "private": true,
+  "type": "module",
+  "description": "Printerators: generators for 3D-printable parts, in the browser.",
+  "scripts": {
+    "test": "node --test shared/ generators/*/Web/"
+  },
+  "devDependencies": {
+    "jsdom": "^31.3.0"
+  }
+}

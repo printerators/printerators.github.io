@@ -14,33 +14,24 @@ down, without supports.
 | Path | What it is |
 |---|---|
 | `Web/index.html` | The page: 3D preview and the sliders, which come from the model's own parameters |
-| `Web/apps.js` | The Printerators header and generators menu, the same file in every generator's repo |
 | `Sources/TinyHook` | The hook model (Cadova, Swift) |
 | `Sources/Customizer` | Exposes the model and its settings to the page |
-| `Scripts/build-site.sh` | Builds the static site into `Site/` |
-| `Scripts/finish-site.sh` | Adds our page to a built customizer (run by `build-site.sh` and the publish workflow) |
-| `.github/workflows/publish.yml` | Builds, tests and publishes the site to GitHub Pages on every push to `main` |
 
-## Build and run
+## Build, run and test
 
-The model is compiled to WebAssembly, which needs the Swift 6.4.0 toolchain from swift.org (the Swift that comes with
-Xcode cannot do it).
+This generator is part of the [Printerators](https://github.com/printerators/printerators.github.io) repository. From
+its root:
 
 ```
-./Scripts/build-site.sh
-python3 -m http.server --directory Site 8050
+scripts/build.sh tiny-hooks                    # needs the Swift 6.4.0 toolchain from swift.org
+python3 -m http.server --directory _site 8000  # then open http://localhost:8000/tiny-hooks/
+swift test                                     # the models
+npm install && npm test                        # the pages, in a simulated browser (needs the built site)
 ```
 
-Then open http://localhost:8050.
-
-## Test
-
-```
-swift test      # the hook model
-npm install     # once, for the page tests
-npm test        # the page in a simulated browser, with the real model (needs the built site)
-```
+Serve it over HTTP: opening the file directly does not work.
 
 ## Licence
 
-MIT, see `LICENSE`.
+MIT, see `LICENSE` at the root of the repository. The built site includes `licenses.html` with the licences of
+Cadova and what it is built from.

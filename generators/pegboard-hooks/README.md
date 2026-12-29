@@ -9,14 +9,10 @@ in Swift with [Cadova](https://cadova.org) and compiled to WebAssembly, so there
 | Path | What it is |
 |---|---|
 | `Web/index.html` | The page: shape picker, 3D preview with the board behind the holder, and the settings |
-| `Web/apps.js` | The menu that links the generators (the same file is in each generator's repo) |
 | `Sources/Pegboard/Board.swift` | The boards: Skådis and 1/4" and 1/8" pegboard |
 | `Sources/Pegboard/Mount.swift` | The part every holder hangs by: plate, locking tab and anti-tip peg |
 | `Sources/Pegboard/Holders.swift` | The shapes: hook, tool holder, shelf and the fit test |
 | `Sources/Customizer` | One model per shape, with its settings, for the page |
-| `Scripts/build-site.sh` | Builds the static site into `Site/` |
-| `Scripts/finish-site.sh` | Adds our page to a built customizer (run by `build-site.sh` and the publish workflow) |
-| `.github/workflows/publish.yml` | Builds, tests and publishes the site to GitHub Pages on every push to `main` |
 
 ## Adding a shape
 
@@ -29,27 +25,19 @@ in Swift with [Cadova](https://cadova.org) and compiled to WebAssembly, so there
 
 The page lists the models and builds their controls from their parameters, so it needs no change.
 
-## Build and run
+## Build, run and test
 
-The holders are compiled to WebAssembly, which needs the Swift 6.4.0 toolchain from swift.org (the Swift that comes
-with Xcode cannot do it). See the Cadova documentation, "Publishing a Web Customizer".
-
-```
-./Scripts/build-site.sh
-python3 -m http.server --directory Site 8030
-```
-
-Then open http://localhost:8030. Serve it over HTTP: opening the file directly does not work.
-
-## Test
+This generator is part of the [Printerators](https://github.com/printerators/printerators.github.io) repository. From
+its root:
 
 ```
-swift test      # the holders, hung on a model of each board
-npm install     # once, for the page tests
-npm test        # the page in a simulated browser, wired to the real model
+scripts/build.sh pegboard-hooks                # needs the Swift 6.4.0 toolchain from swift.org
+python3 -m http.server --directory _site 8000  # then open http://localhost:8000/pegboard-hooks/
+swift test                                     # the models
+npm install && npm test                        # the pages, in a simulated browser (needs the built site)
 ```
 
-The page tests need the built site and are skipped without it.
+Serve it over HTTP: opening the file directly does not work.
 
 ## Printing and fitting
 
@@ -63,4 +51,5 @@ raise it. The Skådis sizes are the ones the community has measured, as IKEA pub
 
 ## Licence
 
-MIT, see `LICENSE`. The built site includes `licenses.html` with the licences of Cadova and what it is built from.
+MIT, see `LICENSE` at the root of the repository. The built site includes `licenses.html` with the licences of
+Cadova and what it is built from.

@@ -17,33 +17,21 @@ server and nothing is uploaded.
 | `Web/playground.js` | Builds the link that opens the models in the Cadova Playground |
 | `Sources/Connectors` | The connector models (Cadova, Swift) |
 | `Sources/Customizer` | Exposes the models and their settings to the page |
-| `Scripts/build-site.sh` | Builds the static site into `Site/` |
-| `Scripts/finish-site.sh` | Adds the planner page to a built customizer (run by `build-site.sh` and the publish workflow) |
-| `.github/workflows/publish.yml` | Builds, tests and publishes the site to GitHub Pages on every push to `main` |
 | `Scripts/playground-source.sh` | Writes the connector models as one Swift file for the Cadova Playground |
 
-## Build and run
+## Build, run and test
 
-The connectors are compiled to WebAssembly, which needs the Swift 6.4.0 toolchain from swift.org (the Swift
-that comes with Xcode cannot do it). See the Cadova documentation, "Publishing a Web Customizer".
-
-```
-./Scripts/build-site.sh
-python3 -m http.server --directory Site 8010
-```
-
-Then open http://localhost:8010. Serve it over HTTP: opening the file directly does not work. The result in
-`Site/` is plain static files and can be hosted anywhere.
-
-## Test
+This generator is part of the [Printerators](https://github.com/printerators/printerators.github.io) repository. From
+its root:
 
 ```
-swift test      # the connector models
-npm install     # once, for the page tests
-npm test        # plank logic, layout suggestions, and the page in a simulated browser
+scripts/build.sh drawer-organizer              # needs the Swift 6.4.0 toolchain from swift.org
+python3 -m http.server --directory _site 8000  # then open http://localhost:8000/drawer-organizer/
+swift test                                     # the models
+npm install && npm test                        # the pages, in a simulated browser (needs the built site)
 ```
 
-The page tests need the built site and are skipped without it.
+Serve it over HTTP: opening the file directly does not work.
 
 ## Open the model in Cadova
 
@@ -67,4 +55,5 @@ whole set.
 
 ## Licence
 
-MIT, see `LICENSE`. The built site includes `licenses.html` with the licences of Cadova and what it is built from.
+MIT, see `LICENSE` at the root of the repository. The built site includes `licenses.html` with the licences of
+Cadova and what it is built from.

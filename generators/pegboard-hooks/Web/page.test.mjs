@@ -1,5 +1,5 @@
 // Tests of the page in a simulated browser (jsdom) wired to the real WebAssembly model.
-// They need the built site: run Scripts/build-site.sh first, then `npm test`. Without it they are skipped.
+// They need the built site: run scripts/build.sh pegboard-hooks first, then `npm test`. Without it they are skipped.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { JSDOM } from 'jsdom';
@@ -8,10 +8,12 @@ import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-const site = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'Site');
+// The generator's built site, _site/<id>, where <id> is its folder in generators/
+const here = path.dirname(fileURLToPath(import.meta.url));
+const site = path.resolve(here, '..', '..', '..', '_site', path.basename(path.resolve(here, '..')));
 const built = fs.existsSync(path.join(site, 'model.wasm'));
 
-test('the page, in a simulated browser', { skip: built ? false : 'build the site first: Scripts/build-site.sh' }, async () => {
+test('the page, in a simulated browser', { skip: built ? false : 'build the site first: scripts/build.sh pegboard-hooks' }, async () => {
   const load = file => import(pathToFileURL(path.join(site, file)).href);
   const THREE = await load('vendor/three-0.170.0/build/three.module.min.js');
   const { fetchModel, fetchResources, ModelSession } = await load('runner.js');

@@ -16,32 +16,21 @@ server and nothing is uploaded.
 | `Web/index.html` | The page: 3D preview and the sliders, which come from the model's own parameters |
 | `Sources/Hook` | The hook model (Cadova, Swift) |
 | `Sources/Customizer` | Exposes the model and its settings to the page |
-| `Scripts/build-site.sh` | Builds the static site into `Site/` |
 | `Scripts/playground-source.sh` | Writes the hook as one Swift file, for the [Cadova Playground](https://playground.cadova.org) |
-| `Scripts/finish-site.sh` | Adds our page to a built customizer (run by `build-site.sh` and the publish workflow) |
-| `.github/workflows/publish.yml` | Builds, tests and publishes the site to GitHub Pages on every push to `main` |
 
-## Build and run
+## Build, run and test
 
-The model is compiled to WebAssembly, which needs the Swift 6.4.0 toolchain from swift.org (the Swift that comes with
-Xcode cannot do it). See the Cadova documentation, "Publishing a Web Customizer".
+This generator is part of the [Printerators](https://github.com/printerators/printerators.github.io) repository. From
+its root:
 
 ```
-./Scripts/build-site.sh
-python3 -m http.server --directory Site 8020
+scripts/build.sh desk-hooks                    # needs the Swift 6.4.0 toolchain from swift.org
+python3 -m http.server --directory _site 8000  # then open http://localhost:8000/desk-hooks/
+swift test                                     # the models
+npm install && npm test                        # the pages, in a simulated browser (needs the built site)
 ```
 
-Then open http://localhost:8020. Serve it over HTTP: opening the file directly does not work.
-
-## Test
-
-```
-swift test      # the hook model
-npm install     # once, for the page tests
-npm test        # the page in a simulated browser, wired to the real model
-```
-
-The page tests need the built site and are skipped without it.
+Serve it over HTTP: opening the file directly does not work.
 
 ## Printing
 
@@ -50,4 +39,5 @@ bends a little under load instead of snapping, which suits a hook; PLA works for
 
 ## Licence
 
-MIT, see `LICENSE`. The built site includes `licenses.html` with the licences of Cadova and what it is built from.
+MIT, see `LICENSE` at the root of the repository. The built site includes `licenses.html` with the licences of
+Cadova and what it is built from.

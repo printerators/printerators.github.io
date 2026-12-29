@@ -1,7 +1,5 @@
-# printerators.github.io
+# Landing page
 
-The home page of [Printerators](https://printerators.github.io/): one page that links to each generator.
-
-It's a single static `index.html`, which GitHub Pages serves from the `main` branch. To add a generator, add a
-card to `index.html`. Also add the generator to `Web/apps.js` in every
-generator repo, so it shows up in their Generators menu.
+The page at https://printerators.github.io/. `index.html` is a template: its cards, one per generator, are filled in
+from the list in `shared/apps.js` by `scripts/build-landing.mjs`. The other files here are copied as they are;
+`wordmark.png` is also the logo in every generator's header.
