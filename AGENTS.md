@@ -35,6 +35,8 @@ swift test --filter <words from a test name>   # one test
 
 Building for WebAssembly needs the Swift 6.4.0 toolchain from swift.org; Xcode's Swift can't, but runs `swift test`.
 Page tests skip themselves, rather than fail, when their generator isn't built: check for "skipped 0".
+In CI the model tests run on macOS: on Linux, Cadova's chamfer (its fallback for complex outlines) leaks memory, so
+tests that build many chamfered models run out of it.
 
 ## Conventions
 

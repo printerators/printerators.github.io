@@ -1,8 +1,8 @@
 name: Publish
 
 # Builds every generator and the landing page, tests the pages, and publishes the site to GitHub Pages. The models are
-# tested in a job of their own, beside it, so a slow model test doesn't hold the site back; a failure there still shows
-# on the commit. Pull requests are built and tested but not published.
+# tested in a job of their own, on macOS, beside it, so they don't hold the site back; a failure there still shows on
+# the commit. Pull requests are built and tested but not published.
 on:
   push:
     branches: [ main ]
@@ -45,22 +45,23 @@ jobs:
       with:
         path: _site
 
-  # The models, built for this machine with the toolchain Cadova's action installs (and caches). One test at a time:
-  # run in parallel on GitHub's Linux runners, they have stalled.
+  # The models, on macOS with Xcode's Swift, as they are developed. Not on Linux: there, Cadova's chamfer leaks memory
+  # (about 13 MB for each chamfered hook in the Desk Hooks tests), so the tests that build every slider combination run
+  # out of memory.
   models:
-    runs-on: ubuntu-latest
+    runs-on: macos-26
     timeout-minutes: 30
     steps:
     - uses: actions/checkout@v7
 
-    - uses: tomasf/Cadova/Actions/BuildCustomizer@1.3.0
+    - uses: actions/cache@v6
       with:
-        product: tiny-hooks
-        output: _site/tiny-hooks
-        upload-pages-artifact: false
+        path: .build
+        key: models-${{ runner.os }}-${{ hashFiles('Package.resolved') }}
+        restore-keys: models-${{ runner.os }}-
 
     - name: Test the models
-      run: '"$CADOVA_WASM_TOOLCHAIN/usr/bin/swift" test --no-parallel'
+      run: swift test
 
   deploy:
     needs: build
