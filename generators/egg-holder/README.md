@@ -7,7 +7,8 @@ to WebAssembly, so there is no server and nothing is uploaded.
 
 The holes are 38 mm, for medium to large eggs, and 46 mm apart. A tray gets as many as fit, with 4 mm of plate at the
 edges, in whichever pattern fits most: a honeycomb, a honeycomb shifted every other row, or a square grid. The
-standard 138 × 248 mm tray holds 15. It prints upside down, plate on the bed, without supports.
+standard 138 × 248 mm tray holds 15. The plate is 4 mm thick up to 160 mm wide and thickens to 6 mm at 250, so a wide
+tray full of eggs stays flat. It prints upside down, plate on the bed, without supports.
 
 ## Layout
 

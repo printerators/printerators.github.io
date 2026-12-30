@@ -8,7 +8,7 @@ await Project(options: .format3D(.stl)) {
         license: "MIT"
     )
 
-    @Parameter("Width", in: 50...250, step: 1, unit: "mm", description: "Across the tray. The holes follow: each needs 46 mm.")
+    @Parameter("Width", in: 50...250, step: 1, unit: "mm", description: "Across the tray. The holes follow: each needs 46 mm. Wider trays get a thicker plate, so they stay flat.")
     var width = 138.0
 
     @Parameter("Length", in: 50...300, step: 1, unit: "mm", description: "Along the tray. Check it fits your printer's bed.")

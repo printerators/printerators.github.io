@@ -12,7 +12,15 @@ public struct EggHolder: Geometry3D {
     public static let pitch = 46.0
     /// Between rows of a honeycomb: the height of the triangle that three neighbouring holes make
     public static let rowPitch = pitch * 3.0.squareRoot() / 2
-    public static let plateThickness = 4.0
+    /// The plate is this thick up to `thinPlateWidth` wide, and thickens evenly to `thickPlate` at `thickPlateWidth`.
+    /// It spans the width between the rails, so a wide tray full of eggs would sag: about 2 mm in the middle at 250 wide
+    /// and 4 thick, where 6 thick sags a third of that. A sag falls with the thickness cubed.
+    public static let thinPlate = 4.0
+    public static let thickPlate = 6.0
+    public static let thinPlateWidth = 160.0
+    public static let thickPlateWidth = 250.0
+    /// The plate's thickness is a whole number of these, a common layer height
+    public static let layer = 0.2
     public static let cornerRadius = 10.0
     public static let chamfer = 0.8
     /// Each hole widens by this much across, over the top `bevelDepth`, so an egg settles in it
@@ -39,7 +47,14 @@ public struct EggHolder: Geometry3D {
         self.height = height
     }
 
-    public var legHeight: Double { height - Self.plateThickness }
+    /// Thicker for wider trays, so a full one stays flat; see `thinPlate`
+    public var plateThickness: Double {
+        let fraction = min(max((width - Self.thinPlateWidth) / (Self.thickPlateWidth - Self.thinPlateWidth), 0), 1)
+        let raw = Self.thinPlate + (Self.thickPlate - Self.thinPlate) * fraction
+        return (raw / Self.layer).rounded() * Self.layer
+    }
+
+    public var legHeight: Double { height - plateThickness }
 
     /// The holes' centres. As many as fit with `edgeMargin` all round and `pitch` between them, in whichever of three
     /// patterns fits most: a honeycomb whose rows alternate between n and n - 1 holes, centred; a honeycomb whose rows
@@ -76,7 +91,7 @@ public struct EggHolder: Geometry3D {
     }
 
     public var body: any Geometry3D {
-        let t = Self.plateThickness, d = Self.holeDiameter
+        let t = plateThickness, d = Self.holeDiameter
         let railLength = length - 2 * Self.railEndInset
 
         Rectangle(x: width, y: length)

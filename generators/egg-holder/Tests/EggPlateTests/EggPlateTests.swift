@@ -92,6 +92,23 @@ private func `the holes fill the tray in whichever pattern fits most`(width: Dou
     #expect(rail.count == 2 && abs(rail[0] - 26) < 0.001 && abs(rail[1]) < 0.001, "\(rail)")
 }
 
+/// The plate is 4 thick up to 160 wide, then thickens evenly to 6 at 250, in whole 0.2 layers: 205 wide is half way,
+/// 5; 170 wide is 4 + 2 × 10 / 90 = 4.22, so 4.2; and 250 wide, the widest, is 6. Between two holes of the widest tray's
+/// first row, the plate runs from its top at 26 down 6, to 20.
+@Test(arguments: [(50.0, 4.0), (138.0, 4.0), (160.0, 4.0), (170.0, 4.2), (205.0, 5.0), (250.0, 6.0)])
+private func `wider trays have a thicker plate`(width: Double, thickness: Double) {
+    #expect(abs(EggHolder(width: width).plateThickness - thickness) < 1e-9, "\(width)")
+}
+
+@Test func `the widest tray's plate is 6 thick`() async throws {
+    let holder = EggHolder(width: 250)
+    let hole = holder.holes.min { ($0.y, $0.x) < ($1.y, $1.x) }!
+    let zs = try await evaluate(holder) { e, holder in
+        await e.surfaces(of: holder, from: Vector3D(hole.x + 23, hole.y, 100), in: .negativeZ).map(\.position.z)
+    }
+    #expect(zs.count == 2 && abs(zs[0] - 26) < 0.001 && abs(zs[1] - 20) < 0.001, "\(zs)")
+}
+
 /// The smallest and largest of each setting: one solid, the size it was asked for, and as it prints, the plate on the
 /// bed and the rails up.
 @Test func `the extremes of every setting give a working holder`() async throws {
