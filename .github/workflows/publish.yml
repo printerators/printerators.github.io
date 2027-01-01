@@ -44,6 +44,8 @@ jobs:
       if: github.event_name != 'pull_request'
       with:
         path: _site
+        # For _site/.well-known/printables-app.txt, which proves to Printables that the site is ours
+        include-hidden-files: true
 
   # The models, on macOS with Xcode's Swift, as they are developed. Not on Linux: there, Cadova's chamfer leaks memory
   # (about 13 MB for each chamfered hook in the Desk Hooks tests), so the tests that build every slider combination run

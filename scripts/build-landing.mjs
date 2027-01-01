@@ -32,7 +32,7 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   fs.mkdirSync(out, { recursive: true });
   fs.writeFileSync(path.join(out, 'index.html'), renderLanding(fs.readFileSync(path.join(landing, 'index.html'), 'utf8')));
   for (const file of fs.readdirSync(landing)) {
-    if (file !== 'index.html' && file !== 'README.md') fs.copyFileSync(path.join(landing, file), path.join(out, file));
+    if (file !== 'index.html' && file !== 'README.md') fs.cpSync(path.join(landing, file), path.join(out, file), { recursive: true });
   }
   console.log(`Landing page with ${APPS.length} generators in _site/`);
 }
